@@ -29,7 +29,7 @@ class TestAddTask(unittest.TestCase):
             main.add_task(tasks)
 
         self.assertEqual(tasks, {})
-        self.assertIn("название задачи не может быть пустым", mock_stdout.getvalue())
+        self.assertIn("название задачи не должно быть пустым", mock_stdout.getvalue())
 
     @patch("builtins.input", return_value="Вторая задача")
     def test_add_task_generates_unique_id(self, mock_input):
@@ -133,7 +133,7 @@ class TestShowTasks(unittest.TestCase):
 class TestMainMenu(unittest.TestCase):
     """Тест цикла меню main()."""
 
-    @patch("builtins.input", side_effect=["5"])
+    @patch("builtins.input", side_effect=["6"])
     def test_main_exit(self, mock_input):
         """Проверка корректного выхода из программы по пункту 5."""
         with patch("sys.stdout", new_callable=StringIO) as mock_stdout:
@@ -141,7 +141,7 @@ class TestMainMenu(unittest.TestCase):
 
         self.assertIn("Выход из программы", mock_stdout.getvalue())
 
-    @patch("builtins.input", side_effect=["99", "5"])
+    @patch("builtins.input", side_effect=["99", "6"])
     def test_main_invalid_choice(self, mock_input):
         """Ошибочный сценарий: неверный пункт меню, затем выход."""
         with patch("sys.stdout", new_callable=StringIO) as mock_stdout:

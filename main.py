@@ -4,7 +4,8 @@ CMD_ADD = "1"
 CMD_SHOW = "2"
 CMD_DONE = "3"
 CMD_DELETE = "4"
-CMD_EXIT = "5"
+CMD_EXIT = "6"
+CMD_HELP = "5"
 
 def add_task(tasks):
     """Запрашивает название и добавляет новую задачу со статусом «не выполнена»."""
@@ -72,13 +73,13 @@ def main():
     tasks = {}
 
     while True:
-        print("\nМеню:")
         print("1 — добавить новую задачу")
         print("2 — показать список")
         print("3 — отметить выполненной")
         print("4 — удалить задачу")
-        print("5 — выход")
-
+        print("5 — помощь")
+        print("6 — выход")
+    
         choice = input("Выберите пункт меню: ").strip()
 
         if choice == CMD_ADD:
@@ -89,11 +90,19 @@ def main():
             mark_done(tasks)
         elif choice == CMD_DELETE:
            delete_task(tasks)
+        elif choice == CMD_HELP:
+            print("\n=== Помощь ===")
+            print("1 — добавить новую задачу")
+            print("2 — показать список задач")
+            print("3 — отметить задачу выполненной")
+            print("4 — удалить задачу")
+            print("5 — вызвать эту справку")
+            print("6 — выход из программы")
         elif choice == CMD_EXIT:
              print("Выход из программы.")
              break
         else:
-            print("Ошибка: неверный пункт меню. Введите число от 1 до 5.")
+            print("Ошибка: неверный пункт меню. Введите число от 1 до 6.")
 
 
 if __name__ == "__main__":
