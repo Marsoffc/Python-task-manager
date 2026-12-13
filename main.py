@@ -37,7 +37,7 @@ def _read_task_id(tasks):
     try:
         task_id = int(raw)
     except ValueError:
-        print("Ошибка: вы ввели не число. Пожалуйста, введите целое число (например, 1, 2, 3).")
+        print("Ошибка: номер задачи должен быть числом. ")
         return None
     
     if task_id <= 0:
