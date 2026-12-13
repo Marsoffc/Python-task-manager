@@ -73,8 +73,11 @@ class TestMarkDone(unittest.TestCase):
         tasks = {1: {"title": "Задача", "done": False}}
         with patch("sys.stdout", new_callable=StringIO) as mock_stdout:
             main.mark_done(tasks)
-
-        self.assertIn("должен быть числом", mock_stdout.getvalue())
+            # Проверяем, что вывелось сообщение об ошибке
+            self.assertIn("Ошибка: вы ввели не число. Пожалуйста, введите целое число (например, 1, 2, 3).", mock_stdout.getvalue())
+            
+        # Проверяем, что статус задачи НЕ изменился (остался False)
+        self.assertFalse(tasks[1]["done"])
 
 
 class TestDeleteTask(unittest.TestCase):
