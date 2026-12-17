@@ -74,7 +74,7 @@ class TestMarkDone(unittest.TestCase):
         with patch("sys.stdout", new_callable=StringIO) as mock_stdout:
             main.mark_done(tasks)
             # Проверяем, что вывелось сообщение об ошибке
-            self.assertIn("Ошибка: вы ввели не число. Пожалуйста, введите целое число (например, 1, 2, 3).", mock_stdout.getvalue())
+            self.assertIn("Ошибка: номер задачи должен быть числом.", mock_stdout.getvalue())
             
         # Проверяем, что статус задачи НЕ изменился (остался False)
         self.assertFalse(tasks[1]["done"])

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+    <name>Task Manager</name>
+    <version>1.0</version>
+    <developer>Marsoffc</developer>
+    <features>
+        <feature>add</feature>
+        <feature>list</feature>
+        <feature>done</feature>
+        <feature>delete</feature>
+        <feature>help</feature>
+    </features>
+    <debug>false</debug>
+</project>

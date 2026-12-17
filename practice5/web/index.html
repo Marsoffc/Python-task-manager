@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Менеджер задач — учебная страница</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f4f4;
+            color: #222;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff;
+            border-left: 4px solid #3498db;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>Менеджер задач</h1>
+    <p>Учебная HTML-страница для проверки HTTP-запросов и DevTools.</p>
+
+    <h2>Возможности программы</h2>
+    <ul>
+        <li>Добавление задачи</li>
+        <li>Просмотр списка задач</li>
+        <li>Отметка задачи выполненной</li>
+        <li>Удаление задачи</li>
+        <li>Помощь</li>
+    </ul>
+
+    <button id="checkBtn">Проверить соединение</button>
+    <div id="result">Результат появится здесь...</div>
+
+    <script>
+        document.getElementById("checkBtn").addEventListener("click", function () {
+            fetch("data.json")
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Ошибка HTTP: " + response.status);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    document.getElementById("result").textContent =
+                        "Статус: " + data.status + "\nСообщение: " + data.message;
+                })
+                .catch(error => {
+                    document.getElementById("result").textContent =
+                        "Ошибка запроса: " + error.message;
+                });
+        });
+    </script>
+</body>
+</html>

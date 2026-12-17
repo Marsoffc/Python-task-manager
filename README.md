@@ -60,15 +60,17 @@
    ### Дополнительная документация
    Вся подробная документация находится в папке docs:
 
-   [Инструкция по установке](docs/INSTALL.md)
+   * [Инструкция по установке](docs/INSTALL.md)
 
-   [Руководство пользователя](docs/USER_GUIDE.md)
+   * [Руководство пользователя](docs/USER_GUIDE.md)
 
-   [Инструкция по тестированию](docs/TESTING.md)
+   * [Инструкция по тестированию](docs/TESTING.md)
+   
+   * [Примеры разметки Markdown](docs/MARKDOWN_EXAMPLES.md)
 
-   [Примеры разметки Markdown](docs/MARKDOWN_EXAMPLES.md)
+   * [История изменений](CHANGELOG.md)
 
-   [История изменений](CHANGELOG.md)
+   * [Wiki проекта (описание и FAQ)](https://github.com/Marsoffc/Python-task-manager/wiki)
 
 
    ### Сведения о проекте

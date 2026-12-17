@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    image: student-python-app:1.0
+    stdin_open: true
+    tty: true
+
+  web:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./practice5/web:/usr/share/nginx/html:ro
